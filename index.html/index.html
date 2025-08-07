@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organic Food +</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        h1, h2, h3, h4 {
+            color: #2E8B57;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #2E8B57;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #3CB371;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #2E8B57;
+            color: #2E8B57;
+        }
+        
+        .btn-outline:hover {
+            background-color: #2E8B57;
+            color: white;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2E8B57;
+            text-decoration: none;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #2E8B57;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: #F5F5F5;
+            padding-top: 120px;
+            padding-bottom: 80px;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .divider {
+            height: 2px;
+            background-color: #2E8B57;
+            width: 100px;
+            margin: 30px 0;
+        }
+        
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2E8B57;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #666;
+        }
+        
+        /* Why Best Section */
+        .why-best {
+            background-color: white;
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: #F5F5F5;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-item {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .service-item h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        
+        /* Auth Buttons */
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        /* Explore Section */
+        .explore {
+            background-color: white;
+            text-align: center;
+        }
+        
+        .explore h2 {
+            font-size: 36px;
+        }
+        
+        /* Testimonials */
+        .testimonial {
+            background-color: #F5F5F5;
+            padding: 40px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+        
+        .testimonial-author {
+            font-weight: 700;
+            margin-top: 20px;
+        }
+        
+        .rating {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+        
+        /* App Section */
+        .app-section {
+            background-color: white;
+            text-align: center;
+        }
+        
+        /* Order Steps */
+        .order-steps {
+            background-color: #F5F5F5;
+            text-align: center;
+        }
+        
+        /* Navigation Links */
+        .nav-links {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .nav-links a {
+            display: block;
+            color: #333;
+            text-decoration: none;
+            padding: 10px;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #2E8B57;
+        }
+        
+        /* Resources Section */
+        .resources {
+            margin: 40px 0;
+        }
+        
+        .resources-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .resources-item .icon {
+            margin-right: 15px;
+            font-size: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .auth-buttons {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Organic Food +</a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+<!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Organic Fruit & Vegetables</h1>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry, even if it has been the industry's standard dummy text ever since the 5000s, when an unknown printer took a galley.</p>
+                
+                <div class="divider"></div>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">30K</div>
+                        <div class="stat-label">User Order</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">20K</div>
+                        <div class="stat-label">Reviewer(4.8)</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">300</div>
+                        <div class="stat-label">Items</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Best Section -->
+    <section class="why-best">
+        <div class="container">
+            <h2>Why We Are The Best?</h2>
+            <p>Industry: Lowen (Exam) has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. This survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularis</p>
+            
+            <div class="auth-buttons">
+                <a href="#" class="btn">Sign up</a>
+                <a href="#" class="btn btn-outline">Log in</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="services-grid">
+                <div class="service-item">
+                    <h3>Fasted delivery Service</h3>
+                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                </div>
+                <div class="service-item">
+                    <h3>Online order Service</h3>
+                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                </div>
+                <div class="service-item">
+                    <h3>24/8 Service</h3>
+                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Explore Section -->
+    <section class="explore">
+        <div class="container">
+            <h2>Explore Our Special Items</h2>
+            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1000s, when an unknown printer...</p>
+            <a href="#" class="btn">Explore Now</a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="why-best">
+        <div class="container">
+            <h2>What Our Customers About Us saying</h2>
+            <div class="testimonial">
+                <div class="rating">★★★★☆</div>
+                <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it on each type specimen book. It has survived not only five centuries but also the leap into electronic typesetting, remaining essentially unchanged. It was popularly.</p>
+                <div class="testimonial-author">Ahmed Hridoy</div>
+            </div>
+        </div>
+    </section>
+
+
+<!-- App Section -->
+    <section class="app-section">
+        <div class="container">
+            <h3>Simple Way To Order Your Organic Fruit</h3>
+            <p>Lowen (Exam) is simply dummy text of the printing and typesetting industry. Lowen (exam) has been the industry's standard dummy text ever since the 1500s, when an unknown printer.</p>
+            
+            <ul style="list-style: none; margin: 20px 0;">
+                <li><strong>Frigman</strong></li>
+                <li><strong>Mother</strong></li>
+            </ul>
+            
+            <a href="#" class="btn">Download App</a>
+        </div>
+    </section>
+
+    <!-- Navigation Links -->
+    <section class="why-best">
+        <div class="container">
+            <h3>Navigation</h3>
+            <div class="nav-links">
+                <a href="#">About Us</a>
+                <a href="#">Reviews</a>
+                <a href="#">Service</a>
+                <a href="#">Blog</a>
+                <a href="#">Menu</a>
+                <a href="#">Update News</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="services">
+        <div class="container">
+            <h3>Resources</h3>
+            <div class="resources">
+                <div class="resources-item">
+                    <span class="icon">💬</span>
+                    <span>Contact Us</span>
+                </div>
+                <div class="resources-item">
+                    <span class="icon">💬</span>
+                    <span>Email: oyaaim@gmail.com</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Steps -->
+    <section class="order-steps">
+        <div class="container">
+            <div class="auth-buttons">
+                <a href="#" class="btn">Sign up</a>
+                <a href="#" class="btn btn-outline">Log in</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#">Products</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Organic Food +. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
